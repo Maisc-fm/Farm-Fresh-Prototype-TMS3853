@@ -1,0 +1,340 @@
+
+/* ================================
+   ADMIN GENERAL LAYOUT
+================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+.admin-body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f7f8f5;
+    color: #26352d;
+}
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ================================
+   SIDEBAR
+================================ */
+
+.admin-sidebar {
+    width: 235px;
+    background: #f0f3ed;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    padding: 22px 15px;
+    border-right: 1px solid #e1e6de;
+}
+
+.admin-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 10px 30px;
+    color: #174b38;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.admin-brand img {
+    width: 43px;
+    height: 43px;
+    object-fit: contain;
+}
+
+.admin-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.admin-nav a,
+.admin-sidebar-bottom a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    color: #405147;
+    text-decoration: none;
+    font-size: 14px;
+    border-radius: 7px;
+    transition: 0.2s;
+}
+
+.admin-nav a:hover,
+.admin-sidebar-bottom a:hover {
+    background: #e2e9df;
+}
+
+.admin-nav a.active {
+    background: #dcebdc;
+    color: #174b38;
+    font-weight: bold;
+}
+
+.admin-nav a span,
+.admin-sidebar-bottom a span {
+    width: 20px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.admin-sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid #dce2d9;
+    padding-top: 15px;
+}
+
+.admin-sidebar-bottom a {
+    color: #b44436;
+}
+
+/* ================================
+   MAIN CONTENT
+================================ */
+
+.admin-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-topbar {
+    min-height: 75px;
+    background: white;
+    border-bottom: 1px solid #e8eae6;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.admin-topbar h2 {
+    font-size: 20px;
+    color: #174b38;
+    margin: 0;
+}
+
+.admin-user {
+    display: flex;
+    align-items: flex-end;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    color: #777;
+}
+
+.admin-user strong {
+    color: #174b38;
+    font-size: 14px;
+}
+
+.admin-content {
+    padding: 30px;
+    flex: 1;
+}
+
+.admin-footer {
+    padding: 18px 30px;
+    color: #777;
+    font-size: 12px;
+    background: white;
+    border-top: 1px solid #e8eae6;
+}
+
+/* ================================
+   DASHBOARD SUMMARY CARDS
+================================ */
+
+.admin-page-heading {
+    margin-bottom: 25px;
+}
+
+.admin-page-heading h1 {
+    color: #174b38;
+    font-size: 25px;
+    margin: 0 0 7px;
+}
+
+.admin-page-heading p {
+    color: #777;
+    margin: 0;
+    font-size: 14px;
+}
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.admin-stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    border: 1px solid #e8eae6;
+}
+
+.admin-stat-card p {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: #777;
+}
+
+.admin-stat-card h2 {
+    margin: 0;
+    font-size: 26px;
+    color: #174b38;
+}
+
+/* ================================
+   DASHBOARD SECTIONS
+================================ */
+
+.admin-panel {
+    background: white;
+    border: 1px solid #e8eae6;
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 25px;
+}
+
+.admin-panel h3 {
+    margin: 0 0 20px;
+    color: #174b38;
+    font-size: 17px;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table th {
+    background: #f6f8f4;
+    color: #536357;
+    font-size: 12px;
+    text-align: left;
+    padding: 13px;
+}
+
+.admin-table td {
+    padding: 13px;
+    border-bottom: 1px solid #edf0eb;
+    font-size: 13px;
+}
+
+.admin-table tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-empty {
+    padding: 25px;
+    text-align: center;
+    color: #888;
+}
+
+/* ================================
+   STATUS LABELS
+================================ */
+
+.status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.status-paid,
+.status-delivered {
+    background: #e1f2e5;
+    color: #287342;
+}
+
+.status-pending {
+    background: #fff0d5;
+    color: #9a6800;
+}
+
+.status-failed,
+.status-cancelled {
+    background: #fde5e3;
+    color: #b43d32;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 1000px) {
+    .admin-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .admin-layout {
+        flex-direction: column;
+    }
+
+    .admin-sidebar {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .admin-brand {
+        padding-bottom: 12px;
+    }
+
+    .admin-nav {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .admin-nav a {
+        white-space: nowrap;
+    }
+
+    .admin-sidebar-bottom {
+        margin-top: 10px;
+    }
+
+    .admin-topbar {
+        padding: 15px;
+    }
+
+    .admin-content {
+        padding: 15px;
+    }
+
+    .admin-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .admin-stat-card {
+        padding: 15px;
+    }
+
+    .admin-stat-card h2 {
+        font-size: 21px;
+    }
+
+    .admin-panel {
+        overflow-x: auto;
+    }
+
+    .admin-table {
+        min-width: 550px;
+    }
+}
