@@ -203,31 +203,25 @@ require "includes/header.php";
                                 ($_SESSION["role"] ?? "") === "member"
                             ): ?>
 
-                                <form
-                                    action="<?= BASE_URL ?>member/add-to-cart.php"
-                                    method="POST"
-                                >
+                                
+                        <form action="<?= BASE_URL ?>add-to-cart.php" method="POST">
+                            <input
+                                type="hidden"
+                                name="product_id"
+                                value="<?= (int)$product["product_id"] ?>"
+                        >
 
-                                    <input
-                                        type="hidden"
-                                        name="product_id"
-                                        value="<?= (int)$product["product_id"] ?>"
-                                    >
+                            <input
+                                type="hidden"
+                                name="quantity"
+                                value="1"
+                            >
 
-                                    <input
-                                        type="hidden"
-                                        name="quantity"
-                                        value="1"
-                                    >
+                            <button type="submit" class="add-cart-btn">
+                            Add to Cart
+                            </button>
+                        </form>
 
-                                    <button
-                                        type="submit"
-                                        class="add-cart-btn"
-                                    >
-                                        Add to Cart
-                                    </button>
-
-                                </form>
 
                             <?php else: ?>
 

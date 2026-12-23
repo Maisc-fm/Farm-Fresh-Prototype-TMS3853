@@ -26,7 +26,7 @@ if (!in_array($result, ["success", "failed"], true)) {
     die("Invalid payment result.");
 }
 
-// Simulated failure: no order is created
+// Simulated payment failure: retain existing failure behaviour.
 if ($result === "failed") {
     unset($_SESSION["pending_checkout"]);
     unset($_SESSION["payment_token"]);
@@ -40,7 +40,7 @@ $userId = $_SESSION["user_id"];
 try {
     $pdo->beginTransaction();
 
-    // Get the member's cart
+    // Get the member's cart.
     $stmt = $pdo->prepare("
         SELECT cart_id
         FROM carts
@@ -55,7 +55,7 @@ try {
 
     $cartId = $cart["cart_id"];
 
-    // Get cart products and lock product rows
+    // Get cart products and lock product rows.
     $stmt = $pdo->prepare("
         SELECT
             ci.product_id,
@@ -75,7 +75,7 @@ try {
         throw new Exception("Your cart is empty.");
     }
 
-    // Check stock and calculate total
+    // Check stock and calculate total.
     $total = 0;
 
     foreach ($items as $item) {
@@ -88,7 +88,7 @@ try {
         $total += $item["price"] * $item["quantity"];
     }
 
-    // Create order only after simulated payment succeeds
+    // Create order with Pending status.
     $stmt = $pdo->prepare("
         INSERT INTO orders (
             user_id,
@@ -109,7 +109,7 @@ try {
 
     $orderId = $pdo->lastInsertId();
 
-    // Insert order items
+    // Insert order items.
     $insertItem = $pdo->prepare("
         INSERT INTO order_items (
             order_id,
@@ -122,7 +122,7 @@ try {
         VALUES (?, ?, ?, ?, ?, ?)
     ");
 
-    // Reduce stock
+    // Reserve stock by deducting it from available stock.
     $updateStock = $pdo->prepare("
         UPDATE products
         SET stock_quantity = stock_quantity - ?
@@ -153,26 +153,29 @@ try {
         }
     }
 
-    // Save successful payment record
+    // Save payment as Pending for staff verification.
     $reference = "FF-" . strtoupper(bin2hex(random_bytes(6)));
 
     $stmt = $pdo->prepare("
         INSERT INTO payments (
             order_id,
             payment_method,
+            payment_amount,
             payment_status,
-            transaction_reference
+            transaction_reference,
+            payment_date
         )
-        VALUES (?, ?, 'Successful', ?)
+        VALUES (?, ?, ?, 'Pending', ?, NOW())
     ");
 
     $stmt->execute([
         $orderId,
         $checkout["method"],
+        $total,
         $reference
     ]);
 
-    // Empty the cart
+    // Empty the cart.
     $stmt = $pdo->prepare("
         DELETE FROM cart_items
         WHERE cart_id = ?
@@ -181,11 +184,10 @@ try {
 
     $pdo->commit();
 
-    // Clear temporary checkout data
+    // Clear temporary checkout data.
     unset($_SESSION["pending_checkout"]);
     unset($_SESSION["payment_token"]);
 
-    // Go to completed order receipt
     header("Location: order-confirmation.php?id=" . $orderId);
     exit();
 

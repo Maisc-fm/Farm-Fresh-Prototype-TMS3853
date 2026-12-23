@@ -93,16 +93,23 @@ require "includes/header.php";
             Total: RM<?= number_format($total, 2) ?>
         </h2>
 
-        <p>
-            Please register or log in to continue with checkout.
-        </p>
+       <div class="guest-checkout-section">
 
-        <a href="register.php" class="checkout-btn">
-            Register to Checkout
-        </a>
+            <p>
+                Please create an account or log in to continue with checkout.
+            </p>
 
-        <a href="login.php">Already have an account? Login</a>
+            <a href="register.php" class="checkout-btn">
+                Register to Checkout
+            </a>
 
+            <p class="guest-login-link">
+                Already have an account?
+                <a href="login.php">Login here</a>
+            </p>
+
+        </div>
+        
     <?php endif; ?>
 
 </div>

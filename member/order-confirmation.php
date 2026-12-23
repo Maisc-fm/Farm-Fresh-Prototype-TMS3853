@@ -12,7 +12,7 @@ if (!$orderId) {
     die("Invalid order.");
 }
 
-// Retrieve the order belonging to this member
+// Retrieve the order belonging to this member.
 $stmt = $pdo->prepare("
     SELECT *
     FROM orders
@@ -25,7 +25,7 @@ if (!$order) {
     die("Order not found.");
 }
 
-// Retrieve ordered products
+// Retrieve ordered products.
 $stmt = $pdo->prepare("
     SELECT *
     FROM order_items
@@ -33,6 +33,18 @@ $stmt = $pdo->prepare("
 ");
 $stmt->execute([$orderId]);
 $items = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+// Retrieve payment status.
+$stmt = $pdo->prepare("
+    SELECT payment_method, payment_amount, payment_status,
+           transaction_reference, payment_date
+    FROM payments
+    WHERE order_id = ?
+");
+$stmt->execute([$orderId]);
+$payment = $stmt->fetch(PDO::FETCH_ASSOC);
+
+require "../includes/header.php";
 ?>
 
 <!DOCTYPE html>
@@ -45,18 +57,17 @@ $items = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 <div class="checkout-container">
 
-    <h1>Order Receipt</h1>
+    <h1>Order Submitted</h1>
 
     <p>
-        Your payment was successful and your order has been confirmed.
+        Your simulated payment has been submitted.
+        It is awaiting staff verification.
     </p>
 
     <p>
         <strong>Receipt Number:</strong>
         FF-<?= str_pad($order["order_id"], 6, "0", STR_PAD_LEFT) ?>
     </p>
-
-    <p>Thank you for shopping with Farm Fresh.</p>
 
     <h2>Order #<?= (int)$order["order_id"] ?></h2>
 
@@ -66,9 +77,26 @@ $items = $stmt->fetchAll(PDO::FETCH_ASSOC);
     </p>
 
     <p>
-        <strong>Status:</strong>
+        <strong>Order Status:</strong>
         <?= htmlspecialchars($order["order_status"]) ?>
     </p>
+
+    <?php if ($payment): ?>
+        <p>
+            <strong>Payment Status:</strong>
+            <?= htmlspecialchars($payment["payment_status"]) ?>
+        </p>
+
+        <p>
+            <strong>Payment Method:</strong>
+            <?= htmlspecialchars($payment["payment_method"]) ?>
+        </p>
+
+        <p>
+            <strong>Transaction Reference:</strong>
+            <?= htmlspecialchars($payment["transaction_reference"]) ?>
+        </p>
+    <?php endif; ?>
 
     <p>
         <strong>Delivery Address:</strong>
@@ -86,7 +114,6 @@ $items = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <p>
             <?= htmlspecialchars($item["product_name"]) ?>
             × <?= (int)$item["quantity"] ?>
-
             - RM<?= number_format($item["subtotal"], 2) ?>
         </p>
     <?php endforeach; ?>
@@ -95,15 +122,11 @@ $items = $stmt->fetchAll(PDO::FETCH_ASSOC);
         Total: RM<?= number_format($order["total_amount"], 2) ?>
     </h3>
 
-    <a href="transaction-history.php">
-        View My Orders
-    </a>
+    <a href="transaction-history.php">View My Orders</a>
 
     <br><br>
 
-    <a href="products.php">
-        Continue Shopping
-    </a>
+    <a href="products.php">Continue Shopping</a>
 
 </div>
 

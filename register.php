@@ -1,82 +1,189 @@
 
 <?php
-require_once 'config/database.php';
+require_once "config/database.php";
+require_once "config/app.php";
 
 $message = "";
+$messageType = "";
+$name = "";
+$email = "";
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    $name = trim($_POST["full_name"]);
-    $email = trim($_POST["email"]);
-    $password = $_POST["password"];
+    $name = trim($_POST["full_name"] ?? "");
+    $email = trim($_POST["email"] ?? "");
+    $password = $_POST["password"] ?? "";
 
-    if ($name == "" || $email == "" || $password == "") {
-        $message = "Please fill in all fields.";
+    // Validate full name: letters with spaces between names
+    if ($name === "" || !preg_match('/^\p{L}+(?:\s+\p{L}+)*$/u', $name)) {
+        $message = "Please enter a valid full name using letters and spaces only.";
 
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $message = "Please enter a valid email.";
+        $message = "Please enter a valid email address.";
 
-    } elseif (strlen($password) < 8) {
-        $message = "Password must be at least 8 characters.";
+    // SRS password requirements
+    } elseif (
+        !preg_match(
+            '/^(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s])\S{6,8}$/',
+            $password
+        )
+    ) {
+        $message = "Your password does not meet the required criteria.";
 
     } else {
 
+        // Check whether email already exists
         $check = $pdo->prepare(
             "SELECT user_id FROM users WHERE email = ?"
         );
+
         $check->execute([$email]);
 
         if ($check->fetch()) {
-            $message = "Email already registered.";
+            $message = "This email address is already registered.";
 
         } else {
 
+            // Securely hash password
             $hashedPassword = password_hash(
                 $password,
                 PASSWORD_DEFAULT
             );
 
-            $stmt = $pdo->prepare(
-                "INSERT INTO users (full_name, email, password)
-                 VALUES (?, ?, ?)"
-            );
+            try {
+                $stmt = $pdo->prepare("
+                    INSERT INTO users (full_name, email, password)
+                    VALUES (?, ?, ?)
+                ");
 
-            $stmt->execute([
-                $name,
-                $email,
-                $hashedPassword
-            ]);
+                $stmt->execute([
+                    $name,
+                    $email,
+                    $hashedPassword
+                ]);
 
-            $message = "Registration successful! You can log in.";
+                $message = "Registration successful! You can now log in.";
+                $messageType = "success";
+
+                $name = "";
+                $email = "";
+
+            } catch (PDOException $e) {
+                error_log($e->getMessage());
+                $message = "Unable to complete registration. Please try again.";
+            }
         }
+    }
+
+    if ($messageType !== "success") {
+        $messageType = "error";
     }
 }
 ?>
 
-<h2>Register</h2>
 
-<p><?php echo htmlspecialchars($message); ?></p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Farm Fresh</title>
 
-<form method="POST">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
 
-    <input type="text" name="full_name"
-           placeholder="Full Name" required>
+<body class="auth-page">
 
-    <br><br>
+    <main class="auth-container">
 
-    <input type="email" name="email"
-           placeholder="Email" required>
+        <!-- Farm Fresh Branding -->
+        <div class="auth-brand">
+            <img src="assets/logo.webp" alt="Farm Fresh Logo">
+            <h1>Farm Fresh</h1>
+        </div>
 
-    <br><br>
+        <!-- Registration Form -->
+        <section class="auth-card">
 
-    <input type="password" name="password"
-           placeholder="Password (minimum 8 characters)" required>
+            <h2>Create Account</h2>
+            <p class="auth-description">
+                Register to start shopping with Farm Fresh.
+            </p>
 
-    <br><br>
+            <?php if (!empty($message)): ?>
+                <div class="auth-message <?= $messageType === 'success' ? 'success' : 'error' ?>">
+                    <?= htmlspecialchars($message) ?>
+                </div>
+            <?php endif; ?>
 
-    <button type="submit">Register</button>
+            <form method="POST">
 
-</form>
+                <div class="auth-form-group">
+                    <label for="full_name">Full Name</label>
+                    <input
+                        type="text"
+                        id="full_name"
+                        name="full_name"
+                        placeholder="Enter your full name"
+                        value="<?= htmlspecialchars($name ?? '') ?>"
+                        required
+                    >
+                </div>
 
-<p>Already have an account?
-<a href="login.php">Login here</a></p>
+                <div class="auth-form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        value="<?= htmlspecialchars($email ?? '') ?>"
+                        required
+                    >
+                </div>
+
+                <div class="auth-form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        minlength="6"
+                        maxlength="8"
+                        required
+                    >
+                </div>
+
+                <div class="password-requirements">
+                    <strong>Password requirements:</strong>
+                    <ul>
+                        <li>6–8 characters</li>
+                        <li>At least one uppercase letter</li>
+                        <li>At least one number</li>
+                        <li>At least one special character</li>
+                        <li>No spaces</li>
+                    </ul>
+                </div>
+
+                <button type="submit" class="auth-submit-btn">
+                    Create Account
+                </button>
+
+            </form>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="login.php">Login here</a>
+            </p>
+
+        </section>
+
+        <p class="auth-footer">
+            © Farm Fresh. All rights reserved.
+        </p>
+
+    </main>
+
+</body>
+</html>

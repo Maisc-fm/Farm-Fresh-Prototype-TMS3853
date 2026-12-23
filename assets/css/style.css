@@ -1203,3 +1203,997 @@ body {
         gap: 10px;
     }
 }
+
+/* STAFF TABLE LAYOUT FIX */
+
+.admin-panel {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+}
+
+.admin-table th,
+.admin-table td {
+    white-space: nowrap;
+}
+
+/* Keep action buttons inside the table */
+.admin-table td:last-child {
+    white-space: nowrap;
+}
+
+/* Add/Edit Product form width */
+.admin-product-form {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 25px 30px;
+    box-sizing: border-box;
+}
+
+.admin-product-form form {
+    width: 100%;
+}
+
+.admin-product-form .admin-form-group {
+    margin-bottom: 18px;
+}
+
+.admin-product-form .admin-form-group input,
+.admin-product-form .admin-form-group select,
+.admin-product-form .admin-form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.admin-product-form button,
+.admin-product-form .admin-secondary-btn {
+    margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+    .admin-product-form {
+        padding: 18px;
+    }
+}
+
+
+.guest-checkout-section {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.guest-checkout-section .checkout-btn {
+    display: inline-block;
+    margin: 10px auto;
+}
+
+.guest-login-link {
+    margin-top: 12px;
+    color: #666;
+    font-size: 14px;
+}
+
+.guest-login-link a {
+    color: #287443;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.guest-login-link a:hover {
+    text-decoration: underline;
+}
+
+
+
+.empty-cart-message {
+    text-align: center;
+    padding: 30px 15px;
+    color: #777;
+    font-size: 15px;
+}
+
+.checkout-container {
+    max-width: 950px;
+    margin: 40px auto;
+    padding: 25px;
+    background: #fff;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+.checkout-container h1 {
+    color: #287443;
+    margin-bottom: 25px;
+}
+
+.checkout-container .cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+.checkout-container .cart-table th,
+.checkout-container .cart-table td {
+    padding: 14px;
+    border-bottom: 1px solid #e5e5e5;
+    text-align: left;
+}
+
+.checkout-container .cart-table th {
+    background: #287443;
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .checkout-container {
+        margin: 15px;
+        padding: 15px;
+    }
+
+    .checkout-container .cart-table th,
+    .checkout-container .cart-table td {
+        padding: 9px 6px;
+        font-size: 13px;
+    }
+}
+
+
+/* ================================
+   MEMBER PROFILE
+================================ */
+
+.profile-page {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 24px;
+}
+
+.profile-heading {
+    margin-bottom: 25px;
+}
+
+.profile-breadcrumb {
+    color: #287443;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.profile-heading h1 {
+    margin: 8px 0;
+    color: #244d35;
+}
+
+.profile-heading > p:last-child {
+    color: #777;
+}
+
+.profile-layout {
+    display: grid;
+    grid-template-columns: 235px minmax(0, 1fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.profile-sidebar,
+.profile-panel {
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.profile-sidebar h3 {
+    margin-top: 0;
+    color: #244d35;
+}
+
+.profile-user-name {
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.profile-sidebar a {
+    display: block;
+    padding: 11px 13px;
+    margin: 5px 0;
+    border-radius: 7px;
+    text-decoration: none;
+    color: #555;
+    font-size: 14px;
+}
+
+.profile-sidebar a:hover,
+.profile-sidebar a.active {
+    background: #eef6e9;
+    color: #287443;
+    font-weight: 600;
+}
+
+.profile-sidebar a.profile-logout {
+    color: #c0392b;
+    margin-top: 18px;
+    border-top: 1px solid #eee;
+    border-radius: 0;
+}
+
+.profile-content {
+    min-width: 0;
+}
+
+.profile-panel {
+    margin-bottom: 22px;
+}
+
+.profile-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.profile-panel-heading h2 {
+    color: #244d35;
+    font-size: 20px;
+    margin: 0 0 6px;
+}
+
+.profile-panel-heading p {
+    color: #888;
+    font-size: 13px;
+    margin: 0;
+}
+
+.profile-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.profile-field {
+    margin-bottom: 16px;
+    min-width: 0;
+}
+
+.profile-field label {
+    display: block;
+    margin-bottom: 7px;
+    color: #444;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.profile-field input,
+.profile-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font: inherit;
+    font-size: 14px;
+    background: #fff;
+}
+
+.profile-field input:focus,
+.profile-field textarea:focus {
+    outline: none;
+    border-color: #287443;
+    box-shadow: 0 0 0 3px rgba(40, 116, 67, 0.1);
+}
+
+.profile-field textarea {
+    resize: vertical;
+}
+
+.profile-primary-btn,
+.profile-secondary-btn,
+.profile-delete-btn {
+    border: 0;
+    border-radius: 7px;
+    padding: 11px 17px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.profile-primary-btn {
+    background: #287443;
+    color: #fff;
+}
+
+.profile-primary-btn:hover {
+    background: #1e5d35;
+}
+
+.profile-secondary-btn {
+    background: #eef4ed;
+    color: #287443;
+}
+
+.profile-delete-btn {
+    background: #fff0ee;
+    color: #bd392e;
+}
+
+.profile-message {
+    padding: 13px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.profile-message.success {
+    background: #edf7ed;
+    color: #287443;
+}
+
+.profile-message.error {
+    background: #fff0ee;
+    color: #bd392e;
+}
+
+.profile-empty {
+    text-align: center;
+    padding: 25px 15px;
+    background: #fafcf9;
+    border: 1px dashed #d8e5d6;
+    border-radius: 9px;
+    margin-bottom: 20px;
+}
+
+.profile-empty h3 {
+    color: #345d40;
+    margin-bottom: 7px;
+}
+
+.profile-empty p {
+    color: #888;
+    font-size: 14px;
+}
+
+.address-card {
+    border: 1px solid #e7e7e7;
+    border-radius: 9px;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.address-card summary,
+.add-address-panel summary {
+    padding: 16px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.address-card summary::-webkit-details-marker,
+.add-address-panel summary::-webkit-details-marker {
+    display: none;
+}
+
+.address-card summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.address-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.address-recipient {
+    color: #777;
+    font-size: 13px;
+}
+
+.default-address-badge {
+    background: #edf7ed;
+    color: #287443;
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.address-expand {
+    color: #287443;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.address-card-content {
+    padding: 18px;
+    border-top: 1px solid #eee;
+}
+
+.address-card-content > p {
+    color: #666;
+    font-size: 14px;
+}
+
+.address-edit-form {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+.address-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.add-address-panel {
+    border: 1px dashed #a8c4a9;
+    border-radius: 9px;
+    margin-top: 18px;
+}
+
+.add-address-panel summary {
+    color: #287443;
+    font-weight: 700;
+}
+
+.add-address-panel[open] summary {
+    border-bottom: 1px solid #eee;
+}
+
+.add-address-panel .profile-form {
+    padding: 20px;
+}
+
+.default-checkbox {
+    display: block;
+    margin: 5px 0 18px;
+    color: #555;
+    font-size: 13px;
+}
+
+.default-checkbox input {
+    margin-right: 7px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 760px) {
+    .profile-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-sidebar {
+        padding: 16px;
+    }
+
+    .profile-sidebar a {
+        display: inline-block;
+        margin: 3px;
+    }
+
+    .profile-form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .profile-page {
+        margin: 25px auto;
+        padding: 0 15px;
+    }
+}
+
+
+
+/* ================================
+   CHECKOUT DELIVERY ADDRESSES
+================================ */
+
+.checkout-address-options {
+    display: grid;
+    gap: 13px;
+    margin: 20px 0;
+}
+
+.checkout-address-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 18px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    cursor: pointer;
+    background: #fff;
+}
+
+.checkout-address-option:has(input:checked) {
+    border-color: #287443;
+    background: #f4faf2;
+}
+
+.checkout-address-option input {
+    margin-top: 4px;
+    accent-color: #287443;
+}
+
+.checkout-address-info {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: #555;
+    font-size: 14px;
+}
+
+.checkout-address-info strong {
+    color: #244d35;
+    font-size: 16px;
+}
+
+.checkout-address-info .default-address-badge {
+    display: inline-block;
+    width: fit-content;
+}
+
+.checkout-payment-option {
+    display: block;
+    margin: 12px 0;
+    padding: 12px;
+    border: 1px solid #e5e5e5;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.checkout-payment-option input {
+    margin-right: 8px;
+    accent-color: #287443;
+}
+
+.checkout-add-address {
+    margin-top: 25px;
+    border: 1px dashed #a8c4a9;
+    border-radius: 9px;
+}
+
+.checkout-add-address summary {
+    padding: 16px;
+    color: #287443;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.checkout-address-form {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 20px;
+    border-top: 1px solid #eee;
+}
+
+.checkout-address-form label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #444;
+}
+
+.checkout-address-form input:not([type="checkbox"]),
+.checkout-address-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font: inherit;
+}
+
+.checkout-address-form input:focus,
+.checkout-address-form textarea:focus {
+    outline: none;
+    border-color: #287443;
+}
+
+.checkout-default-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 8px 0;
+}
+
+.checkout-default-checkbox input {
+    accent-color: #287443;
+}
+
+.checkout-address-empty {
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 9px;
+    background: #f4faf2;
+    border: 1px dashed #a8c4a9;
+}
+
+.checkout-address-empty h3 {
+    color: #287443;
+}
+
+.checkout-address-empty p {
+    color: #666;
+}
+
+.checkout-notice {
+    padding: 12px 15px;
+    background: #edf7ed;
+    color: #287443;
+    border-radius: 7px;
+}
+
+.payment-address-card {
+    padding: 18px;
+    margin: 15px 0;
+    background: #f7faf6;
+    border: 1px solid #e1eadf;
+    border-radius: 9px;
+    line-height: 1.6;
+}
+
+.payment-address-card a {
+    color: #287443;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.payment-address-card a:hover {
+    text-decoration: underline;
+}
+
+
+/* =================================
+   COMPACT CHECKOUT ADDRESS OPTIONS
+================================= */
+
+.checkout-address-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 12px 0 18px;
+}
+
+.checkout-address-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 15px;
+    box-sizing: border-box;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.checkout-address-option:hover {
+    border-color: #287443;
+    background: #f7fbf7;
+}
+
+.checkout-address-option:has(input:checked) {
+    border: 1.5px solid #287443;
+    background: #f2f8f2;
+}
+
+.checkout-address-option input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    margin: 3px 0 0;
+    flex-shrink: 0;
+    accent-color: #287443;
+}
+
+.checkout-address-info {
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.checkout-address-info strong {
+    display: inline-block;
+    margin-right: 5px;
+    font-size: 14px;
+}
+
+.checkout-address-info p {
+    margin: 3px 0 0;
+    color: #666;
+    overflow-wrap: anywhere;
+}
+
+/* =================================
+   COMPACT PAYMENT METHOD OPTIONS
+================================= */
+
+.checkout-payment-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0 20px;
+}
+
+.checkout-payment-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    width: auto;
+    min-width: 0;
+    padding: 9px 13px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    background: #fff;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.checkout-payment-option:hover {
+    border-color: #287443;
+    background: #f7fbf7;
+}
+
+.checkout-payment-option:has(input:checked) {
+    border-color: #287443;
+    background: #f2f8f2;
+    color: #287443;
+}
+
+.checkout-payment-option input[type="radio"] {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: #287443;
+}
+
+/* =================================
+   SMALL ADD ADDRESS BUTTON
+================================= */
+
+.checkout-add-address summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    padding: 8px 12px;
+    border: 1px solid #287443;
+    border-radius: 6px;
+    color: #287443;
+    background: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+
+.checkout-add-address summary::-webkit-details-marker {
+    display: none;
+}
+
+.checkout-add-address summary:hover {
+    background: #f2f8f2;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 600px) {
+    .checkout-payment-options {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .checkout-address-option {
+        padding: 10px 12px;
+    }
+}
+
+
+/* =====================================
+   LOGIN AND REGISTRATION SHARED DESIGN
+===================================== */
+
+.auth-page {
+    min-height: 100vh;
+    background: #f8faf6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 15px;
+    font-family: Arial, sans-serif;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 430px;
+    margin: auto;
+}
+
+/* Brand */
+
+.auth-brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.auth-brand img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.auth-brand h1 {
+    margin: 0;
+    color: #287443;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+/* Form card */
+
+.auth-card {
+    background: #fff;
+    padding: 32px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.auth-card h2 {
+    color: #287443;
+    font-size: 24px;
+    margin: 0 0 8px;
+}
+
+.auth-description {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* Form fields */
+
+.auth-form-group {
+    margin-bottom: 18px;
+}
+
+.auth-form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.auth-form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.auth-form-group input:focus {
+    outline: none;
+    border-color: #287443;
+}
+
+/* Submit button */
+
+.auth-submit-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background: #287443;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.auth-submit-btn:hover {
+    background: #205d35;
+}
+
+/* Links */
+
+.auth-switch {
+    text-align: center;
+    margin: 22px 0 0;
+    font-size: 14px;
+    color: #666;
+}
+
+.auth-switch a {
+    color: #287443;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+}
+
+.auth-footer {
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+    margin-top: 22px;
+}
+
+/* Messages */
+
+.auth-message {
+    padding: 10px 12px;
+    margin-bottom: 18px;
+    background: #f8eeee;
+    color: #a33;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 24px 20px;
+    }
+
+    .auth-brand h1 {
+        font-size: 24px;
+    }
+}
+
+.auth-guest {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.auth-guest span {
+    display: block;
+    color: #999;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.auth-guest-btn {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px;
+    border: 1px solid #287443;
+    border-radius: 6px;
+    color: #287443;
+    background: white;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.auth-guest-btn:hover {
+    background: #f2f8f2;
+}

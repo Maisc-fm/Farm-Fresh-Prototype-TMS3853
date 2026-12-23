@@ -16,8 +16,7 @@ $pageTitle = $pageTitle ?? "Admin Dashboard";
 
     <title><?= htmlspecialchars($pageTitle) ?> | Farm Fresh Admin</title>
 
-    <link rel="stylesheet"
-          href="<?= BASE_URL ?>assets/css/admin.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>assets/css/admin.css">
 </head>
 
 <body class="admin-body">

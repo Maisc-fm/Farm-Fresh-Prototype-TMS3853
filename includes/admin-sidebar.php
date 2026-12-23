@@ -6,7 +6,7 @@ $currentPage = basename($_SERVER["PHP_SELF"]);
 
     <div class="admin-brand">
         <img
-            src="<?= BASE_URL ?>assets/images/farmfresh-logo.png"
+            src="<?= BASE_URL ?>assets/logo.webp"
             alt="Farm Fresh Logo"
         >
         <span>Farm Fresh</span>
@@ -20,7 +20,7 @@ $currentPage = basename($_SERVER["PHP_SELF"]);
         </a>
 
         <a href="<?= BASE_URL ?>admin/products.php"
-           class="<?= in_array($currentPage, ['products.php', 'add-product.php', 'edit-product.php']) ? 'active' : '' ?>">
+            class="<?= in_array($currentPage, ['products.php', 'add-product.php', 'edit-product.php']) ? 'active' : '' ?>">
             <span>▣</span> Products
         </a>
 

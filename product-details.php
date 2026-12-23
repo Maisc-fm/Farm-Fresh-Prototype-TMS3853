@@ -141,9 +141,34 @@ require "includes/header.php";
 
                 <?php else: ?>
 
-                    <a href="login.php" class="add-cart-btn">
-                        Login to Add to Cart
-                    </a>
+                    
+                <form
+                    action="<?= BASE_URL ?>add-to-cart.php"
+                    method="POST"
+                >
+                    <input
+                        type="hidden"
+                        name="product_id"
+                        value="<?= (int)$product["product_id"] ?>"
+                    >
+
+                    <label for="quantity">Quantity</label>
+
+                    <input
+                        type="number"
+                        id="quantity"
+                        name="quantity"
+                        value="1"
+                        min="1"
+                        max="<?= (int)$product["stock_quantity"] ?>"
+                        required
+                    >
+
+                    <button type="submit" class="add-cart-btn">
+                        Add to Cart
+                    </button>
+                </form>
+
 
                 <?php endif; ?>
 

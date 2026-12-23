@@ -20,6 +20,8 @@ $stmt = $pdo->prepare("
 
 $stmt->execute([$userId]);
 $orders = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+require "../includes/header.php";
 ?>
 
 <!DOCTYPE html>

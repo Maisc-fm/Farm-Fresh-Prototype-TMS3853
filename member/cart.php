@@ -33,6 +33,8 @@ $items = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 $total = 0;
 
+require "../includes/header.php";
+
 ?>
 
 <!DOCTYPE html>
@@ -51,29 +53,40 @@ $total = 0;
 
 <body>
 
-<header class="shop-header">
-
-    <h2>Farm Fresh</h2>
-
-    <nav>
-        <a href="dashboard.php">Home</a>
-        <a href="products.php">Products</a>
-        <a href="cart.php">My Cart</a>
-        <a href="../logout.php">Logout</a>
-    </nav>
-
-</header>
-
 <main class="shop-container">
 
     <h1>My Shopping Cart</h1>
 
-    <?php if (count($items) == 0): ?>
-
-        <p>Your shopping cart is empty.</p>
-
-        <a href="products.php">Continue Shopping</a>
-
+        <?php if (count($items) == 0): ?>
+        
+        <table class="cart-table">
+        
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Subtotal</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+        
+            <tbody>
+                <tr>
+                    <td colspan="5" class="empty-cart-message">
+                        <div>
+                            Your shopping cart is currently empty.
+                        </div>
+        
+                        <a href="products.php" class="hero-button">
+                            Continue Shopping
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+        
+        </table>
+        
     <?php else: ?>
 
         <table class="cart-table">

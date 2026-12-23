@@ -2,7 +2,6 @@
 <?php
 require_once "../config/database.php";
 require_once "../includes/role-check.php";
-
 requireRole("staff");
 
 $orderId = filter_input(INPUT_GET, "id", FILTER_VALIDATE_INT);
@@ -11,7 +10,7 @@ if (!$orderId) {
     die("Invalid order ID.");
 }
 
-// Get order and customer information
+// Get order and customer information.
 $stmt = $pdo->prepare("
     SELECT
         o.*,
@@ -31,7 +30,7 @@ if (!$order) {
     die("Order not found.");
 }
 
-// Get ordered products
+// Get ordered products.
 $stmt = $pdo->prepare("
     SELECT *
     FROM order_items
@@ -41,10 +40,14 @@ $stmt = $pdo->prepare("
 $stmt->execute([$orderId]);
 $items = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-// Get payment record
+// Get payment record.
 $stmt = $pdo->prepare("
-    SELECT payment_method, payment_status,
-           transaction_reference, payment_date
+    SELECT
+        payment_method,
+        payment_amount,
+        payment_status,
+        transaction_reference,
+        payment_date
     FROM payments
     WHERE order_id = ?
 ");
@@ -59,6 +62,8 @@ $allowedStatuses = [
     "Delivered",
     "Cancelled"
 ];
+
+require "../includes/staff-header.php";
 ?>
 
 <!DOCTYPE html>
@@ -143,19 +148,39 @@ $allowedStatuses = [
     <?php if ($payment): ?>
 
         <p>
-            <strong>Method:</strong>
+            <strong>Payment Method:</strong>
             <?= htmlspecialchars($payment["payment_method"]) ?>
         </p>
 
         <p>
-            <strong>Status:</strong>
+            <strong>Payment Amount:</strong>
+            RM<?= number_format($payment["payment_amount"], 2) ?>
+        </p>
+
+        <p>
+            <strong>Payment Status:</strong>
             <?= htmlspecialchars($payment["payment_status"]) ?>
         </p>
 
         <p>
-            <strong>Reference:</strong>
-            <?= htmlspecialchars($payment["transaction_reference"]) ?>
+            <strong>Transaction Reference:</strong>
+            <?= htmlspecialchars($payment["transaction_reference"] ?? "-") ?>
         </p>
+
+        <p>
+            <strong>Payment Date:</strong>
+            <?= htmlspecialchars($payment["payment_date"] ?? "-") ?>
+        </p>
+
+        <?php if ($payment["payment_status"] === "Pending"): ?>
+
+            <p>
+                <a href="verify-payment.php">
+                    Verify This Payment
+                </a>
+            </p>
+
+        <?php endif; ?>
 
     <?php else: ?>
 
@@ -213,3 +238,5 @@ $allowedStatuses = [
 
 </body>
 </html>
+
+<?php require "../includes/staff-footer.php"; ?>

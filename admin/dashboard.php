@@ -1,13 +1,9 @@
 
 <?php
-require_once '../includes/role-check.php';
+require_once "../config/database.php";
+require_once "../includes/role-check.php";
 
 requireRole("admin");
-?>
-
-
-<?php
-require_once "../config/database.php";
 
 $pageTitle = "Dashboard";
 
@@ -35,13 +31,11 @@ $transactionStmt = $pdo->query("
 ");
 $totalTransactions = $transactionStmt->fetchColumn();
 
-// Total paid revenue
+// Total successful payment revenue
 $revenueStmt = $pdo->query("
-    SELECT COALESCE(SUM(o.total_amount), 0)
-    FROM orders o
-    INNER JOIN payments p
-        ON o.order_id = p.order_id
-    WHERE p.payment_status = 'Successful'
+    SELECT COALESCE(SUM(payment_amount), 0)
+    FROM payments
+    WHERE payment_status = 'Successful'
 ");
 $totalRevenue = $revenueStmt->fetchColumn();
 
@@ -50,46 +44,63 @@ $recentStmt = $pdo->query("
     SELECT
         p.transaction_reference,
         u.full_name,
-        o.order_date,
-        o.total_amount,
+        COALESCE(p.payment_date, p.created_at) AS transaction_date,
+        p.payment_amount,
         p.payment_status
     FROM payments p
-    INNER JOIN orders o
-        ON p.order_id = o.order_id
-    INNER JOIN users u
-        ON o.user_id = u.user_id
-    ORDER BY p.payment_date DESC
+    INNER JOIN orders o ON p.order_id = o.order_id
+    INNER JOIN users u ON o.user_id = u.user_id
+    ORDER BY COALESCE(p.payment_date, p.created_at) DESC
     LIMIT 5
 ");
 
 $recentTransactions = $recentStmt->fetchAll(PDO::FETCH_ASSOC);
 
-// Monthly revenue for the last six months
+// Monthly successful revenue for the last six months
 $monthlyStmt = $pdo->query("
     SELECT
-        DATE_FORMAT(o.order_date, '%Y-%m') AS month_key,
-        COALESCE(SUM(o.total_amount), 0) AS revenue
-    FROM orders o
-    INNER JOIN payments p
-        ON o.order_id = p.order_id
+        DATE_FORMAT(
+            COALESCE(p.payment_date, p.created_at),
+            '%Y-%m'
+        ) AS month_key,
+        SUM(p.payment_amount) AS revenue
+    FROM payments p
     WHERE p.payment_status = 'Successful'
-      AND o.order_date >= DATE_SUB(CURDATE(), INTERVAL 5 MONTH)
-    GROUP BY DATE_FORMAT(o.order_date, '%Y-%m')
+      AND COALESCE(p.payment_date, p.created_at)
+          >= DATE_FORMAT(
+              DATE_SUB(CURDATE(), INTERVAL 5 MONTH),
+              '%Y-%m-01'
+          )
+      AND COALESCE(p.payment_date, p.created_at)
+          < DATE_FORMAT(
+              DATE_ADD(CURDATE(), INTERVAL 1 MONTH),
+              '%Y-%m-01'
+          )
+    GROUP BY month_key
     ORDER BY month_key ASC
 ");
 
 $monthlyData = $monthlyStmt->fetchAll(PDO::FETCH_ASSOC);
 
+// Convert monthly results into an array for easy lookup
+$monthlyRevenue = [];
+
+foreach ($monthlyData as $row) {
+    $monthlyRevenue[$row["month_key"]] = (float)$row["revenue"];
+}
+
+// Generate all six month labels, including months with zero sales
 $monthLabels = [];
 $revenueValues = [];
 
-foreach ($monthlyData as $row) {
-    $monthLabels[] = date(
-        "M Y",
-        strtotime($row["month_key"] . "-01")
-    );
+for ($i = 5; $i >= 0; $i--) {
+    $monthDate = new DateTime("first day of this month");
+    $monthDate->modify("-" . $i . " months");
 
-    $revenueValues[] = (float) $row["revenue"];
+    $monthKey = $monthDate->format("Y-m");
+
+    $monthLabels[] = $monthDate->format("M Y");
+    $revenueValues[] = $monthlyRevenue[$monthKey] ?? 0;
 }
 ?>
 
@@ -128,17 +139,7 @@ foreach ($monthlyData as $row) {
 
     <h3>Sales Overview</h3>
 
-    <?php if (empty($monthlyData)): ?>
-
-        <div class="admin-empty">
-            No sales data available yet.
-        </div>
-
-    <?php else: ?>
-
-        <canvas id="salesChart"></canvas>
-
-    <?php endif; ?>
+    <canvas id="salesChart"></canvas>
 
 </div>
 
@@ -174,7 +175,7 @@ foreach ($monthlyData as $row) {
                     <tr>
                         <td>
                             <?= htmlspecialchars(
-                                $transaction["transaction_reference"]
+                                $transaction["transaction_reference"] ?? "N/A"
                             ) ?>
                         </td>
 
@@ -185,15 +186,17 @@ foreach ($monthlyData as $row) {
                         </td>
 
                         <td>
-                            <?= date(
-                                "d M Y",
-                                strtotime($transaction["order_date"])
-                            ) ?>
+                            <?= $transaction["transaction_date"]
+                                ? date(
+                                    "d M Y",
+                                    strtotime($transaction["transaction_date"])
+                                )
+                                : "N/A" ?>
                         </td>
 
                         <td>
                             RM <?= number_format(
-                                (float)$transaction["total_amount"],
+                                (float)$transaction["payment_amount"],
                                 2
                             ) ?>
                         </td>
@@ -260,7 +263,11 @@ if (chartElement) {
 
             scales: {
                 y: {
-                    beginAtZero: true
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: "Revenue (RM)"
+                    }
                 }
             }
         }

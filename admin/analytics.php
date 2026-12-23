@@ -146,6 +146,8 @@ foreach ($categoryResults as $row) {
     $categoryLabels[] = $row["category_name"];
     $categorySales[] = (float)$row["category_sales"];
 }
+
+require "../includes/admin-header.php";
 ?>
 
 <!DOCTYPE html>

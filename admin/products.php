@@ -1,82 +1,197 @@
 
 <?php
 
-require_once '../config/database.php';
-require_once '../includes/role-check.php';
+require_once "../config/database.php";
 
 $pageTitle = "Product Management";
-require "../includes/admin-header.php";
 
-requireRole("admin");
+// Search and filter
+$search = trim($_GET["search"] ?? "");
+$categoryFilter = filter_input(
+    INPUT_GET,
+    "category",
+    FILTER_VALIDATE_INT
+);
 
-$sql = "SELECT products.*, categories.category_name
-        FROM products
-        JOIN categories
-        ON products.category_id = categories.category_id
-        ORDER BY products.product_id DESC";
+$sql = "
+    SELECT
+        p.product_id,
+        p.product_name,
+        p.price,
+        p.stock_quantity,
+        p.image,
+        c.category_name
+    FROM products p
+    LEFT JOIN categories c
+        ON p.category_id = c.category_id
+    WHERE 1 = 1
+";
 
-$stmt = $pdo->query($sql);
+$params = [];
+
+if ($search !== "") {
+    $sql .= " AND p.product_name LIKE ?";
+    $params[] = "%" . $search . "%";
+}
+
+if ($categoryFilter) {
+    $sql .= " AND p.category_id = ?";
+    $params[] = $categoryFilter;
+}
+
+$sql .= " ORDER BY p.product_id DESC";
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute($params);
 $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
+// Retrieve categories for filter
+$categories = $pdo->query(
+    "SELECT * FROM categories ORDER BY category_name"
+)->fetchAll(PDO::FETCH_ASSOC);
+
+require "../includes/admin-header.php";
 
 ?>
 
-<h1>Manage Products</h1>
+<div class="admin-page-heading">
+    <h1>Manage Products</h1>
+    <p>View, add, update and manage your Farm Fresh products.</p>
+</div>
 
-<a href="add-product.php">Add New Product</a>
+<div class="admin-panel">
 
-<table border="1" cellpadding="10">
+    <div class="admin-section-heading">
+        <h3>Product Records (<?= count($products) ?>)</h3>
 
-<tr>
-    <th>ID</th>
-    <th>Product</th>
-    <th>Category</th>
-    <th>Price</th>
-    <th>Stock</th>
-    <th>Actions</th>
-</tr>
-
-<?php foreach ($products as $product): ?>
-
-<tr>
-
-    <td><?php echo $product['product_id']; ?></td>
-
-    <td>
-        <?php echo htmlspecialchars($product['product_name']); ?>
-    </td>
-
-    <td>
-        <?php echo htmlspecialchars($product['category_name']); ?>
-    </td>
-
-    <td>
-        RM <?php echo number_format($product['price'], 2); ?>
-    </td>
-
-    <td><?php echo $product['stock_quantity']; ?></td>
-
-    <td>
-        <a href="edit-product.php?id=<?php echo $product['product_id']; ?>">
-            Edit
+        <a href="add-product.php" class="admin-primary-btn">
+            + Add New Product
         </a>
+    </div>
 
-        <form method="POST" action="delete-product.php"
-              style="display:inline;"
-              onsubmit="return confirm('Delete this product?');">
+    <form method="GET" class="admin-search-form">
 
-            <input type="hidden" name="product_id"
-                   value="<?php echo $product['product_id']; ?>">
+        <input
+            type="text"
+            name="search"
+            placeholder="Search product name..."
+            value="<?= htmlspecialchars($search) ?>"
+        >
 
-            <button type="submit">Delete</button>
+        <select name="category">
+            <option value="">All Categories</option>
 
-        </form>
-    </td>
+            <?php foreach ($categories as $category): ?>
+                <option
+                    value="<?= (int)$category["category_id"] ?>"
+                    <?= $categoryFilter == $category["category_id"]
+                        ? "selected" : "" ?>
+                >
+                    <?= htmlspecialchars($category["category_name"]) ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
 
-</tr>
+        <button type="submit">Search</button>
 
-<?php endforeach; ?>
+        <?php if ($search !== "" || $categoryFilter): ?>
+            <a href="products.php">Clear</a>
+        <?php endif; ?>
 
-</table>
+    </form>
+
+    <?php if (empty($products)): ?>
+
+        <div class="admin-empty">
+            No products found.
+        </div>
+
+    <?php else: ?>
+
+        <table class="admin-table">
+
+            <thead>
+                <tr>
+                    <th>Product ID</th>
+                    <th>Product Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock Quantity</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <?php foreach ($products as $product): ?>
+
+                    <tr>
+                        <td>
+                            #<?= (int)$product["product_id"] ?>
+                        </td>
+
+                        <td>
+                            <?= htmlspecialchars($product["product_name"]) ?>
+                        </td>
+
+                        <td>
+                            <?= htmlspecialchars(
+                                $product["category_name"] ?? "Uncategorised"
+                            ) ?>
+                        </td>
+
+                        <td>
+                            RM <?= number_format(
+                                (float)$product["price"],
+                                2
+                            ) ?>
+                        </td>
+
+                        <td>
+                            <?= (int)$product["stock_quantity"] ?>
+                        </td>
+
+                        <td>
+                            <div class="admin-action-buttons">
+
+                                <a
+                                    href="edit-product.php?id=<?= (int)$product["product_id"] ?>"
+                                    class="admin-edit-btn"
+                                >
+                                    Edit
+                                </a>
+
+                                <form
+                                    method="POST"
+                                    action="delete-product.php"
+                                    onsubmit="return confirm('Are you sure you want to delete this product?');"
+                                >
+                                    <input
+                                        type="hidden"
+                                        name="product_id"
+                                        value="<?= (int)$product["product_id"] ?>"
+                                    >
+
+                                    <button
+                                        type="submit"
+                                        class="admin-delete-btn"
+                                    >
+                                        Delete
+                                    </button>
+                                </form>
+
+                            </div>
+                        </td>
+                    </tr>
+
+                <?php endforeach; ?>
+
+            </tbody>
+
+        </table>
+
+    <?php endif; ?>
+
+</div>
 
 <?php require "../includes/admin-footer.php"; ?>

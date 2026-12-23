@@ -90,7 +90,7 @@ $searchValue = htmlspecialchars(
 
             <?php elseif ($role === "member"): ?>
 
-                <a href="<?= BASE_URL ?>member/dashboard.php">
+                <a href="<?= BASE_URL ?>member/profile.php">
                     My Account
                 </a>
 
